@@ -206,6 +206,7 @@ td:last-child{text-align:right;font-weight:700}
   body{background:#fff}.noprint{display:none!important}main{max-width:none}
   .qrs{grid-template-columns:repeat(4,1fr)}
 }
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pick .ava{width:100%;height:90px;border-radius:8px}.pick .ava img{width:100%;height:100%;object-fit:contain}.pick{padding:8px;min-width:0}.result-img img{width:110px;height:110px;object-fit:contain}.clock{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--pine)}
 </style>
 </head>
 <body>
@@ -255,44 +256,31 @@ td:last-child{text-align:right;font-weight:700}
   <div class="center">
     <div id="logo-wrap" class="bounce"></div>
     <h1 id="gname"></h1>
-    <p class="muted">Skänni kaardi QR-kood. Kaardi taga peidab end pahalane. Vihje Villu annab sulle ühe vihje korraga — arva ära, kes see on.</p>
+    <p class="muted">Tere, detektiiv! Aitan Sul salajase süüdlase jälile jõuda.</p>
   </div>
-  <button class="btn" id="b-scan">Skänni QR-kood</button>
-  <p style="margin-top:22px;font-weight:700">Või sisesta kaardil olev kood</p>
-  <div class="row">
-    <input type="text" id="code" placeholder="nt K7Q2" maxlength="12" autocomplete="off" autocapitalize="characters">
-    <button class="btn" id="b-code">Alusta</button>
-  </div>
-  <p class="err" id="err"></p>
+  <button class="btn" id="b-hint">Kontrolli tunnust</button>
+  <button class="btn ghost" id="b-guess">Süüdista!</button>
   <div class="center" id="adminlink" hidden><button class="link" id="b-admin">Halda mängu</button></div>
 </section>
 
 <section id="s-scan" class="screen">
-  <h2>Suuna kaamera QR-koodile</h2>
-  <div class="cam"><video id="vid" playsinline muted></video></div>
+  <h2 id="scan-title">Tuvasta salajane kaart</h2>
+  <button class="btn" id="b-scan">Skaneeri QR-kood</button>
+  <div class="cam" id="camera" hidden><video id="vid" playsinline muted></video></div>
   <p class="err" id="scanerr"></p>
-  <button class="btn ghost" id="b-cancel">Tagasi</button>
+  <p>Või sisesta kaardil olev kood käsitsi.</p>
+  <div class="row"><input type="text" id="code" maxlength="12" autocomplete="off" autocapitalize="characters"><button class="btn" id="b-code">Kontrolli</button></div>
+  <p class="err" id="err"></p><button class="btn ghost" id="b-cancel">Tagasi</button>
 </section>
-
-<section id="s-play" class="screen">
-  <div class="topbar"><h2>Kes on pahalane?</h2><span class="badge" id="count"></span></div>
-  <div class="dots" id="dots" aria-hidden="true"></div>
-  <button class="hintbtn" id="b-hint">
-    <svg role="img" aria-label="Vihje Villu, detektiiv luubi ja kübaraga"><use href="#villu"/></svg>
-    <span><span class="t">Vihje Villu</span><span class="s" id="hint-sub">Vajuta ja saad ühe vihje</span></span>
-  </button>
-  <div class="bubble" id="bubble" aria-live="polite"><span class="who" id="bubble-who">Villu ütleb</span><div class="row2"><span class="tav" id="bubble-img"></span><span id="bubble-t"></span></div></div>
-  <button class="btn" id="b-guess">Paku, kes see on</button>
-  <button class="btn ghost" id="b-quit">Alusta uut mängu</button>
-</section>
-
+<section id="s-play" class="screen"><h2>Kontrolli tunnust</h2><p>Millist tunnust soovid kontrollida?</p><div class="grid" id="trait-grid"></div><button class="btn ghost" id="trait-back">Tagasi avalehele</button></section>
+<section id="s-wait" class="screen center"><div class="result-img" id="result-img"></div><h2 id="result-title"></h2><p id="result-text"></p><div class="clock" id="clock"></div><p id="wait-msg"></p><button class="btn" id="wait-back" disabled>Tagasi avalehele</button></section>
 <section id="s-guess" class="screen">
-  <h2>Sinu pakkumine</h2>
+  <h2>Kes on süüdlane?</h2>
   <p class="muted">Vali tegelane, kelle peale arvad.</p>
   <div class="grid" id="grid"></div>
-  <button class="btn" id="b-reveal" disabled>Näita, kes see oli</button>
-  <button class="btn ghost" id="b-skip">Näita ilma pakkumiseta</button>
-  <div class="center"><button class="link" id="b-back">Küsin veel</button></div>
+  <button class="btn" id="b-reveal" disabled>Kinnita süüdistus</button>
+  
+  <div class="center"><button class="link" id="b-back">Tagasi avalehele</button></div>
 </section>
 
 <section id="s-reveal" class="screen center">
@@ -331,7 +319,7 @@ td:last-child{text-align:right;font-weight:700}
   <h3>QR-koodid</h3>
   <p class="muted">Prindi koodid ja kleebi kaartidele. Koodidel tegelaste nimesid ei ole. Lehe alguses on eraldi kood, millega mängijad saavad mängu avada.</p>
   <p style="font-weight:700;margin-top:14px">Mängu aadress avamise QR-koodi jaoks</p>
-  <input type="text" id="a-url" maxlength="200" placeholder="https://laeendvedrumees.netlify.app/" style="margin-top:6px">
+  <input type="text" id="a-url" maxlength="200" placeholder="https://ukaasik.github.io/Vihje-Villu/" style="margin-top:6px">
   <button class="btn ghost" id="b-qr">Ava QR-koodide leht</button>
 
   <div id="dl-sec" hidden>
@@ -386,67 +374,34 @@ function findChar(raw){
 }
 
 /* ---------- game ---------- */
-let order=[];
-const yesText=tr=>(tr.jah||"").trim()||`${tr.n} on olemas`;
-const noText=tr=>(tr.ei||"").trim()||`${tr.n} puudub`;
-const hintText=(i)=>current.t[i]==="1"?yesText(DATA.traits[i]):noText(DATA.traits[i]);
-function start(ch){
-  current=ch; asked=new Set(); guess=null; lastHint=[];
-  order=DATA.traits.map((_,i)=>i);
-  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
-  $("bubble-who").textContent="Villu ütleb"; $("bubble-t").textContent="Tere! Mina olen Vihje Villu. Vajuta minu peale ja ma ütlen sulle ühe asja pahalase kohta."; $("bubble-img").innerHTML="";
-  renderPlay(); show("s-play");
+const WAIT=60000, KEY="vihje-villu-wait-v2";
+let selected=-1, mode="trait", lock=null;
+const messages=["Vedru kogub hoogu. Sina kogu teadmisi!","Ära lase rõhul tõusta!","Hea detektiiv tunneb füüsikat!","Süüdlane ei kao kuhugi. Füüsika ootab!","Vähem skaneerimist, rohkem nuputamist!"];
+try{lock=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+function locked(){return lock&&Date.now()<lock.until;}
+function home(){stopScan(); if(locked()) renderWait(); else show("s-start");}
+function renderWait(){
+ if(!lock)return home();
+ $("result-title").textContent=lock.title; $("result-text").textContent=lock.text;
+ $("result-img").innerHTML=lock.i>=0&&DATA.traits[lock.i]?timg(DATA.traits[lock.i]):"";
+ $("result-title").style.color=lock.ok?"var(--moss)":"var(--mush)";
+ $("wait-msg").textContent=lock.msg; show("s-wait"); updateClock();
 }
-let lastHint=[];
-function giveHint(){
-  if(asked.size>=order.length) return;
-  const i=order[asked.size]; asked.add(i); lastHint.push(i);
-  const b=$("bubble"); b.classList.remove("new"); void b.offsetWidth; b.classList.add("new");
-  $("bubble-t").textContent=hintText(i)+".";
-  $("bubble-who").textContent=`Vihje ${asked.size} / ${DATA.traits.length}`;
-  $("bubble-img").className="tav"+(current.t[i]==="1"?"":" x"); $("bubble-img").innerHTML=timg(DATA.traits[i]);
-  const hb=$("b-hint"); hb.classList.remove("wiggle"); void hb.offsetWidth; hb.classList.add("wiggle");
-  renderPlay();
-}
-function renderPlay(){
-  const n=DATA.traits.length;
-  $("count").textContent=`${asked.size} / ${n} vihjet`;
-  $("dots").innerHTML=DATA.traits.map((_,k)=>`<span class="${k<asked.size?"on":""}"></span>`).join("");
-  const done=asked.size>=n;
-  $("b-hint").disabled=done;
-  $("hint-sub").textContent=done?"Villu on kõik vihjed andnud":asked.size?"Vajuta, et saada järgmine vihje":"Vajuta ja saad ühe vihje";
-  if(done&&asked.size) $("bubble-t").textContent=hintText(lastHint[lastHint.length-1])+". Rohkem vihjeid mul pole — nüüd on sinu kord arvata!";
-}
-function renderGrid(){
-  const g=$("grid"); g.innerHTML="";
-  DATA.chars.forEach(ch=>{
-    const b=document.createElement("button");
-    b.className="pick"+(guess===ch?" sel":"");
-    b.innerHTML=`<span class="ava">${ava(ch)}</span>${esc(ch.nimi)}`;
-    b.onclick=()=>{ guess=ch; renderGrid(); $("b-reveal").disabled=false; };
-    g.appendChild(b);
-  });
-}
-function reveal(){
-  $("r-ava").innerHTML=ava(current);
-  $("r-name").textContent=current.nimi;
-  const v=$("r-verdict");
-  if(guess){
-    const ok=guess===current;
-    v.innerHTML=`<span class="verdict ${ok?"ok":"bad"}">${ok?`Tabasid pahalase ${asked.size} vihjega!`:`Sinu pakkumine oli ${esc(guess.nimi)}. Pahalane pääses seekord.`}</span>`;
-  } else v.innerHTML=`<p class="muted">Villu andis ${asked.size} vihjet.</p>`;
-  $("r-table").innerHTML=DATA.traits.map((tr,i)=>
-    `<tr><td>${tav(tr)}${esc(tr.n)} ${asked.has(i)?'<span class="asked">· vihjena antud</span>':""}</td><td>${current.t[i]==="1"?"Jah":"Ei"}</td></tr>`).join("");
-  show("s-reveal");
-}
-
+function updateClock(){if(!lock)return; const n=Math.max(0,Math.ceil((lock.until-Date.now())/1000)); $("clock").textContent=String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0"); $("wait-back").disabled=n>0;}
+setInterval(updateClock,250);
+function beginWait(title,text,i,ok){lock={until:Date.now()+WAIT,title,text,i,ok,msg:messages[Math.floor(Math.random()*messages.length)]};try{localStorage.setItem(KEY,JSON.stringify(lock));}catch(e){} renderWait();}
+function chooseTraits(){if(locked())return renderWait();mode="trait"; const g=$("trait-grid");g.innerHTML="";DATA.traits.forEach((tr,i)=>{const b=document.createElement("button");b.className="pick";b.innerHTML=`<span class="ava">${timg(tr)}</span>${esc(tr.n)}`;b.onclick=()=>{selected=i;prepareScan();};g.appendChild(b);});show("s-play");}
+function prepareScan(){if(locked())return renderWait();$("scan-title").textContent=mode==="trait"?DATA.traits[selected].n:"Süüdistus: "+guess.nimi;$("code").value="";$("err").textContent="";$("scanerr").textContent="";$("camera").hidden=true;show("s-scan");}
+function start(ch){stopScan();if(locked())return renderWait();if(mode==="trait"){const tr=DATA.traits[selected];if(!tr)return home();const ok=ch.t[selected]==="1";beginWait(ok?"JAH!":"EI!",ok?tr.jah:tr.ei,selected,ok);}else if(guess&&guess.kood===ch.kood){current=ch;reveal();}else{beginWait("VALE!","Süüdlane on veel vabaduses! Kogu rohkem vihjeid.",-1,false);}}
+function renderGrid(){const g=$("grid");g.innerHTML="";DATA.chars.forEach(ch=>{const b=document.createElement("button");b.className="pick"+(guess===ch?" sel":"");b.innerHTML=`<span class="ava">${ava(ch)}</span>${esc(ch.nimi)}`;b.onclick=()=>{guess=ch;renderGrid();$("b-reveal").disabled=false;};g.appendChild(b);});}
+function reveal(){ $("r-ava").innerHTML=ava(current);$("r-name").textContent=current.nimi;$("r-verdict").textContent="ÕIGE! Süüdlane on tabatud!";$("r-table").innerHTML=DATA.traits.map((tr,i)=>current.t[i]==="1"?`<tr><td>${tav(tr)}${esc(tr.n)}</td></tr>`:"").join("");show("s-reveal");}
 /* ---------- scanner ---------- */
 async function startScan(){
-  $("scanerr").textContent=""; show("s-scan");
+  if(locked())return renderWait(); $("camera").hidden=false; $("scanerr").textContent=""; show("s-scan");
   try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}); }
   catch(e){ $("scanerr").textContent="Kaamerat ei saanud avada. Luba brauseris kaamera kasutamine või sisesta kood käsitsi."; return; }
   const v=$("vid"); v.srcObject=stream; await v.play(); scanning=true;
-  const det=("BarcodeDetector" in window)?new BarcodeDetector({formats:["qr_code"]}):null;
+  let det=null; try{if("BarcodeDetector" in window)det=new BarcodeDetector({formats:["qr_code"]});}catch(e){}
   const cv=document.createElement("canvas"),ctx=cv.getContext("2d",{willReadFrequently:true});
   const tick=async()=>{
     if(!scanning)return;
@@ -458,7 +413,8 @@ async function startScan(){
         const r=jsQR(ctx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);
         if(r) text=r.data;
       }
-    }catch(e){}
+    }catch(e){det=null;}
+    if(!scanning)return;
     if(text){
       const ch=findChar(text);
       if(ch){ stopScan(); if(navigator.vibrate)navigator.vibrate(60); start(ch); return; }
@@ -473,7 +429,7 @@ function stopScan(){ scanning=false; if(stream){ stream.getTracks().forEach(t=>t
 /* ---------- QR sheet ---------- */
 function renderQRs(){
   const box=$("qrs"); box.innerHTML="";
-  const src=draft||DATA, url=(src.url||"").trim()||"https://laeendvedrumees.netlify.app/";
+  const src=draft||DATA, url=(src.url||"").trim()||"https://ukaasik.github.io/Vihje-Villu/";
   const o=document.createElement("div"); o.className="qr open";
   o.innerHTML=`<div class="box"></div><div><div class="t">Ava mäng ${esc(src.nimi)}</div><div class="u">${esc(url)}</div></div>`;
   box.appendChild(o);
@@ -635,20 +591,15 @@ async function save(){
 
 /* ---------- wiring ---------- */
 $("b-scan").onclick=startScan;
-$("b-cancel").onclick=()=>{ stopScan(); show("s-start"); };
-$("b-code").onclick=()=>{
-  const ch=findChar($("code").value);
-  if(ch){ $("err").textContent=""; $("code").value=""; start(ch); }
-  else $("err").textContent="Sellist koodi pole. Kontrolli kaardil olevat koodi.";
-};
-$("code").addEventListener("keydown",e=>{ if(e.key==="Enter")$("b-code").click(); });
-$("b-hint").onclick=giveHint;
-$("b-guess").onclick=()=>{ renderGrid(); $("b-reveal").disabled=!guess; show("s-guess"); };
-$("b-back").onclick=()=>show("s-play");
-$("b-reveal").onclick=reveal;
-$("b-skip").onclick=()=>{ guess=null; reveal(); };
-$("b-quit").onclick=()=>show("s-start");
-$("b-again").onclick=()=>{ current=null; show("s-start"); };
+$("b-cancel").onclick=()=>{stopScan();if(mode==="trait")chooseTraits();else show("s-guess");};
+$("b-code").onclick=()=>{const ch=findChar($("code").value);if(ch)start(ch);else $("err").textContent="Sellist koodi pole. Kontrolli kaardil olevat koodi.";};
+$("code").addEventListener("keydown",e=>{if(e.key==="Enter")$("b-code").click();});
+$("b-hint").onclick=chooseTraits;
+$("b-guess").onclick=()=>{if(locked())return renderWait();mode="guess";guess=null;renderGrid();$("b-reveal").disabled=true;show("s-guess");};
+$("b-back").onclick=home;$("trait-back").onclick=home;
+$("b-reveal").onclick=()=>{if(guess&&confirm("Kas oled kindel, et süüdlane on "+guess.nimi+"?"))prepareScan();};
+$("wait-back").onclick=home;$("b-again").onclick=home;
+window.addEventListener("pagehide",stopScan);
 $("b-admin").onclick=openAdmin;
 $("b-aback").onclick=()=>{ if(dirty&&!confirm("Sul on salvestamata muudatusi. Kas lahkud ikkagi?"))return; draft=null; dirty=false; show("s-start"); };
 $("b-undo").onclick=()=>{ if(!confirm("Kas tühistad kõik salvestamata muudatused?"))return; draft=JSON.parse(JSON.stringify(DATA)); dirty=false; renderAdmin(); };
@@ -665,6 +616,7 @@ $("b-qr").onclick=()=>{ renderQRs(); show("s-qr"); };
 $("b-qback").onclick=()=>show(canEdit?"s-admin":"s-start");
 
 applyName();
+if(locked())renderWait();
 
 (async()=>{
   if(!window.claude||!window.claude.use) return;
