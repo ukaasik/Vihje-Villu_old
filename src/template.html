@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vihje-Villu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#E6EEE4; --surface:#FFFFFF; --ink:#1E3328; --muted:#5C6F63;
+  --pine:#24513B; --moss:#5E8C31; --mush:#B4432C; --line:#C9D6C6;
+  --yes-bg:#DCEBC9; --no-bg:#F4D9D2; --skin:#F6D2B4; --steel:#8E9FA6;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#132019; --surface:#1C2C23; --ink:#E4EEE3; --muted:#9DB0A2;
+    --pine:#7FC09A; --moss:#9CCB63; --mush:#F08A70; --line:#2E4437;
+    --yes-bg:#2B4220; --no-bg:#4A2A22; --steel:#A9B8BE; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#132019; --surface:#1C2C23; --ink:#E4EEE3; --muted:#9DB0A2;
+  --pine:#7FC09A; --moss:#9CCB63; --mush:#F08A70; --line:#2E4437;
+  --yes-bg:#2B4220; --no-bg:#4A2A22; --steel:#A9B8BE; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;padding:20px 18px 40px}
+main.wide{max-width:900px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:2.5rem;font-weight:800;color:var(--pine);letter-spacing:-.01em}
+h2{font-size:1.6rem;font-weight:800}
+h3{font-size:1.25rem;font-weight:800;margin-top:28px}
+p{margin:.4em 0}
+.muted{color:var(--muted)}
+.screen{display:none}.screen.on{display:block}
+.center{text-align:center}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--moss);outline-offset:2px}
+.btn{display:block;width:100%;padding:16px;font-weight:700;font-size:1.05rem;background:var(--pine);color:var(--surface);margin-top:12px}
+.btn.ghost{background:transparent;color:var(--pine);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.link{background:none;color:var(--muted);text-decoration:underline;padding:8px;font-size:.95rem}
+input[type=text]{width:100%;padding:12px;font:600 1rem Nunito,sans-serif;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+
+/* logo */
+.logo{width:150px;height:auto;display:block;margin:10px auto 0}
+#vedrumees .spring{fill:none;stroke:var(--steel);stroke-width:5}
+#vedrumees .base{fill:var(--pine)}
+#vedrumees .skin{fill:var(--skin);stroke:var(--ink);stroke-width:2}
+#vedrumees .ink{fill:var(--ink)}
+#vedrumees .smile{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+#vedrumees .cheek{fill:var(--mush);opacity:.35}
+#vedrumees .hat{fill:var(--mush)}
+#vedrumees .band{fill:var(--ink);opacity:.25}
+#vedrumees .pom{fill:var(--surface);stroke:var(--mush);stroke-width:2}
+#vedrumees .scarf{fill:var(--moss)}
+#vedrumees .stripe{fill:var(--surface);opacity:.7}
+#vedrumees .shadow{fill:var(--ink);opacity:.12}
+.bounce{animation:boing 1.4s cubic-bezier(.3,1.6,.5,1) 1}
+@keyframes boing{0%{transform:translateY(-30px) scaleY(1.1)}40%{transform:scaleY(.9)}100%{transform:none}}
+
+.row{display:flex;gap:8px;margin-top:12px}
+.row input{flex:1;min-width:0;text-transform:uppercase;font-size:1.1rem;padding:14px}
+.row .btn{width:auto;margin:0;padding:14px 18px}
+.err{color:var(--mush);font-weight:700;min-height:1.5em}
+
+.cam{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:1;margin-top:16px}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam::after{content:"";position:absolute;inset:18%;border:4px solid rgba(255,255,255,.85);border-radius:18px}
+
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.count{font-weight:700;color:var(--muted);white-space:nowrap}
+.traits{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.trait{background:var(--surface);border:2px solid var(--line);padding:14px 12px;text-align:left;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.trait .e{font-size:1.7rem;line-height:1}
+.trait .n{font-weight:700}
+.trait .a{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.25rem}
+.trait.yes{background:var(--yes-bg);border-color:var(--moss)}.trait.yes .a{color:var(--moss)}
+.trait.no{background:var(--no-bg);border-color:var(--mush)}.trait.no .a{color:var(--mush)}
+.trait.pop{animation:pop .28s ease-out}
+@keyframes pop{0%{transform:scale(.94)}100%{transform:scale(1)}}
+
+/* Villu */
+#villu .coat{fill:var(--pine)}
+#villu .skin{fill:var(--skin);stroke:var(--ink);stroke-width:2}
+#villu .ink{fill:var(--ink)}
+#villu .line{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+#villu .hat{fill:#A8743F}
+#villu .hatd{fill:#7D5428}
+#villu .stache{fill:#6B4423}
+#villu .glass{fill:var(--surface);fill-opacity:.55;stroke:var(--ink);stroke-width:4}
+#villu .handle{stroke:#7D5428;stroke-width:8;stroke-linecap:round}
+#villu .bulb{fill:#F4C542}
+#villu .ray{stroke:#F4C542;stroke-width:3;stroke-linecap:round}
+#villu .cheek{fill:var(--mush);opacity:.3}
+
+.hintbtn{width:100%;margin-top:16px;background:var(--surface);border:3px solid var(--pine);border-radius:24px;padding:14px 16px;display:flex;align-items:center;gap:14px;text-align:left;box-shadow:0 5px 0 var(--pine);transition:transform .08s,box-shadow .08s}
+.hintbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pine)}
+.hintbtn svg{width:96px;height:96px;flex:none}
+.hintbtn .t,.hintbtn .s{display:block}
+.hintbtn .t{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.7rem;line-height:1;color:var(--pine)}
+.hintbtn .s{color:var(--muted);font-weight:600;margin-top:4px}
+.hintbtn:disabled{opacity:.6;box-shadow:0 2px 0 var(--line);border-color:var(--line);cursor:default}
+.hintbtn.wiggle svg{animation:wig .45s ease-in-out}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+
+.bubble{position:relative;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:18px;font-weight:700;font-size:1.3rem;min-height:120px}
+.bubble::before{content:"";position:absolute;left:44px;top:-11px;width:18px;height:18px;background:var(--surface);border-left:2px solid var(--line);border-top:2px solid var(--line);transform:rotate(45deg)}
+.bubble.new{animation:pop .3s ease-out}
+.bubble .who{display:block;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots span{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.dots span.on{background:var(--moss)}
+.badge{background:var(--pine);color:var(--surface);font-weight:800;border-radius:999px;padding:4px 12px;white-space:nowrap;font-size:.95rem}
+
+.hints{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:8px}
+.hints li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;font-weight:700;border:2px solid}
+.hints li .e{font-size:1.4rem;width:1.8rem;text-align:center}
+.hints li.yes{background:var(--yes-bg);border-color:var(--moss)}
+.hints li.no{background:var(--no-bg);border-color:var(--mush)}
+.hints li .m{margin-left:auto;font-family:"Baloo 2",sans-serif;font-size:1.2rem}
+.hints li.yes .m{color:var(--moss)}.hints li.no .m{color:var(--mush)}
+
+.logo-img{display:block;margin:10px auto 0;max-width:240px;max-height:260px;border-radius:24px;object-fit:contain}
+.tav{display:inline-grid;place-items:center;position:relative;flex:none}
+.tav img{width:100%;height:100%;object-fit:contain}
+.tav.x::after{content:"";position:absolute;inset:8%;background:
+  linear-gradient(45deg,transparent 46%,var(--mush) 46%,var(--mush) 54%,transparent 54%),
+  linear-gradient(-45deg,transparent 46%,var(--mush) 46%,var(--mush) 54%,transparent 54%)}
+.bubble .row2{display:flex;align-items:center;gap:14px}
+.bubble .tav{width:72px;height:72px;font-size:3rem;background:var(--bg);border-radius:16px;padding:6px}
+.bubble .tav:empty{display:none}
+.hints li .tav{width:36px;height:36px;font-size:1.5rem}
+.chip .tav{width:20px;height:20px;font-size:.95rem;vertical-align:-4px;margin-right:4px}
+td .tav{width:26px;height:26px;font-size:1.1rem;vertical-align:-7px;margin-right:4px}
+.tr-row .pic{width:60px;height:60px;border:2px dashed var(--line);border-radius:14px;background:var(--bg);font-size:2rem;display:grid;place-items:center;overflow:hidden;padding:4px}
+.tr-row .pic img{width:100%;height:100%;object-fit:contain}
+.tr-row .rmp{grid-column:2/-1;justify-self:start;background:none;color:var(--muted);text-decoration:underline;padding:0;font-size:.85rem}
+.logo-edit{display:flex;gap:14px;align-items:center;margin-top:8px}
+.logo-edit .pic{width:96px;height:96px;border:2px dashed var(--line);border-radius:18px;background:var(--surface);display:grid;place-items:center;overflow:hidden;padding:4px;flex:none}
+.logo-edit .pic img,.logo-edit .pic svg{width:100%;height:100%;object-fit:contain}
+.logo-edit .pic svg{width:70px}
+.ava{display:grid;place-items:center;overflow:hidden;border-radius:50%;background:var(--bg)}
+.ava img{width:100%;height:100%;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.pick{background:var(--surface);border:2px solid var(--line);padding:8px 2px;font-size:.78rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;overflow-wrap:anywhere}
+.pick .ava{width:52px;height:52px;font-size:1.9rem}
+.pick.sel{border-color:var(--pine);background:var(--yes-bg)}
+
+.reveal-ava{width:170px;height:170px;font-size:6.5rem;margin:18px auto 8px;border:4px solid var(--pine);animation:rise .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes rise{from{transform:translateY(20px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.verdict{font-weight:700;padding:10px 14px;border-radius:12px;margin:12px 0;display:inline-block}
+.verdict.ok{background:var(--yes-bg);color:var(--moss)}.verdict.bad{background:var(--no-bg);color:var(--mush)}
+table{width:100%;border-collapse:collapse;margin-top:12px;text-align:left}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:700}
+.asked{color:var(--muted);font-weight:400;font-size:.85rem}
+
+/* admin */
+.tr-row{display:grid;grid-template-columns:28px 60px 1fr;gap:8px;align-items:center;margin-top:14px}
+.tr-row .ph{grid-column:2/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tr-row .ph input{font-weight:400;font-size:.92rem}
+@media (max-width:480px){.tr-row .ph{grid-template-columns:1fr}}
+.tr-row .num{color:var(--muted);font-weight:700;text-align:right}
+.tr-row input.emo{text-align:center;font-size:1.3rem;padding:8px}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px}
+.card.dup{border-color:var(--mush)}
+.card-head{display:flex;gap:12px;align-items:center}
+.card-head .ava{width:76px;height:76px;font-size:2.6rem;flex:none;border:2px dashed var(--line);cursor:pointer;padding:0}
+.card-head .f{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.card-head .ava .cam-hint{font-size:.7rem}
+.card .meta{display:flex;justify-content:space-between;margin-top:8px;font-size:.85rem;color:var(--muted)}
+.card .meta button{background:none;color:var(--muted);text-decoration:underline;padding:0;font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:2px solid var(--line);background:transparent;padding:6px 10px;border-radius:999px;font-size:.88rem;font-weight:700;color:var(--muted)}
+.chip.on{background:var(--yes-bg);border-color:var(--moss);color:var(--ink)}
+.chip.on::before{content:"✓ "}
+.warn{background:var(--no-bg);color:var(--ink);border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:600}
+.savebar{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line);margin-top:24px;display:flex;gap:10px;align-items:center}
+.savebar .btn{margin:0;width:auto;flex:1}
+.savebar .status{flex:1.2;font-weight:700;font-size:.92rem;color:var(--muted)}
+.savebar .status.dirty{color:var(--mush)}
+
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-top:16px}
+.qr{background:#fff;color:#1E3328;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;break-inside:avoid}
+.qr .box{display:flex;justify-content:center}
+.qr .box img,.qr .box canvas{width:110px!important;height:110px!important}
+.qr .lbl{margin-top:6px;font-weight:700;font-size:.85rem}
+.qr.open{grid-column:1/-1;display:flex;gap:18px;align-items:center;text-align:left;padding:16px}
+.qr.open .box img,.qr.open .box canvas{width:150px!important;height:150px!important}
+.qr.open .t{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.4rem;line-height:1.1}
+.qr.open .u{font-size:.85rem;overflow-wrap:anywhere;margin-top:4px}
+.qr .gname{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:.8rem;color:#24513B}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media print{
+  body{background:#fff}.noprint{display:none!important}main{max-width:none}
+  .qrs{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="vedrumees" viewBox="0 0 120 175">
+    <ellipse class="shadow" cx="60" cy="168" rx="36" ry="6"/>
+    <rect class="base" x="30" y="150" width="60" height="14" rx="7"/>
+    <ellipse class="spring" cx="60" cy="146" rx="20" ry="6"/>
+    <ellipse class="spring" cx="60" cy="134" rx="22" ry="6"/>
+    <ellipse class="spring" cx="60" cy="122" rx="22" ry="6"/>
+    <ellipse class="spring" cx="60" cy="110" rx="22" ry="6"/>
+    <ellipse class="spring" cx="60" cy="98" rx="22" ry="6"/>
+    <ellipse class="spring" cx="60" cy="86" rx="20" ry="6"/>
+    <circle class="skin" cx="60" cy="52" r="23"/>
+    <circle class="ink" cx="52" cy="53" r="2.8"/><circle class="ink" cx="68" cy="53" r="2.8"/>
+    <circle class="cheek" cx="46" cy="61" r="4"/><circle class="cheek" cx="74" cy="61" r="4"/>
+    <path class="smile" d="M52 62 Q60 69 68 62"/>
+    <path class="hat" d="M36 46 Q36 20 60 20 Q84 20 84 46 Z"/>
+    <rect class="hat" x="33" y="40" width="54" height="10" rx="5"/>
+    <rect class="band" x="33" y="40" width="54" height="10" rx="5"/>
+    <circle class="pom" cx="60" cy="17" r="7"/>
+    <rect class="scarf" x="38" y="72" width="44" height="10" rx="5"/>
+    <path class="scarf" d="M66 78 L76 78 L80 102 L70 104 Z"/>
+    <rect class="stripe" x="48" y="72" width="4" height="10"/>
+    <rect class="stripe" x="60" y="72" width="4" height="10"/>
+    <rect class="stripe" x="71" y="90" width="9" height="3" transform="rotate(-8 75 91)"/>
+  </symbol>
+  <symbol id="villu" viewBox="0 0 120 120">
+    <line class="ray" x1="96" y1="8" x2="96" y2="2"/><line class="ray" x1="108" y1="14" x2="113" y2="10"/><line class="ray" x1="84" y1="14" x2="79" y2="10"/>
+    <circle class="bulb" cx="96" cy="22" r="8"/><rect class="hatd" x="92" y="29" width="8" height="5" rx="2"/>
+    <path class="coat" d="M24 118 Q24 84 54 82 Q84 84 84 118 Z"/>
+    <circle class="skin" cx="54" cy="58" r="24"/>
+    <circle class="cheek" cx="40" cy="66" r="4"/><circle class="cheek" cx="68" cy="66" r="4"/>
+    <circle class="ink" cx="46" cy="58" r="2.8"/><circle class="ink" cx="62" cy="58" r="2.8"/>
+    <path class="line" d="M42 51 Q46 48 50 51"/><path class="line" d="M58 51 Q62 48 66 51"/>
+    <path class="stache" d="M54 66 Q44 62 38 70 Q46 72 54 69 Q62 72 70 70 Q64 62 54 66 Z"/>
+    <path class="hat" d="M28 50 Q28 26 54 26 Q80 26 80 50 Z"/>
+    <path class="hatd" d="M22 50 Q54 42 86 50 Q54 56 22 50 Z"/>
+    <path class="hatd" d="M40 30 Q54 34 68 30" fill="none" stroke="#5E3E1C" stroke-width="2"/>
+    <line class="handle" x1="98" y1="112" x2="86" y2="96"/>
+    <circle class="glass" cx="78" cy="86" r="14"/>
+  </symbol>
+</svg>
+<main id="main">
+
+<section id="s-start" class="screen on">
+  <div class="center">
+    <div id="logo-wrap" class="bounce"></div>
+    <h1 id="gname"></h1>
+    <p class="muted">Skänni kaardi QR-kood. Kaardi taga peidab end pahalane. Vihje Villu annab sulle ühe vihje korraga — arva ära, kes see on.</p>
+  </div>
+  <button class="btn" id="b-scan">Skänni QR-kood</button>
+  <p style="margin-top:22px;font-weight:700">Või sisesta kaardil olev kood</p>
+  <div class="row">
+    <input type="text" id="code" placeholder="nt K7Q2" maxlength="12" autocomplete="off" autocapitalize="characters">
+    <button class="btn" id="b-code">Alusta</button>
+  </div>
+  <p class="err" id="err"></p>
+  <div class="center" id="adminlink" hidden><button class="link" id="b-admin">Halda mängu</button></div>
+</section>
+
+<section id="s-scan" class="screen">
+  <h2>Suuna kaamera QR-koodile</h2>
+  <div class="cam"><video id="vid" playsinline muted></video></div>
+  <p class="err" id="scanerr"></p>
+  <button class="btn ghost" id="b-cancel">Tagasi</button>
+</section>
+
+<section id="s-play" class="screen">
+  <div class="topbar"><h2>Kes on pahalane?</h2><span class="badge" id="count"></span></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <button class="hintbtn" id="b-hint">
+    <svg role="img" aria-label="Vihje Villu, detektiiv luubi ja kübaraga"><use href="#villu"/></svg>
+    <span><span class="t">Vihje Villu</span><span class="s" id="hint-sub">Vajuta ja saad ühe vihje</span></span>
+  </button>
+  <div class="bubble" id="bubble" aria-live="polite"><span class="who" id="bubble-who">Villu ütleb</span><div class="row2"><span class="tav" id="bubble-img"></span><span id="bubble-t"></span></div></div>
+  <button class="btn" id="b-guess">Paku, kes see on</button>
+  <button class="btn ghost" id="b-quit">Alusta uut mängu</button>
+</section>
+
+<section id="s-guess" class="screen">
+  <h2>Sinu pakkumine</h2>
+  <p class="muted">Vali tegelane, kelle peale arvad.</p>
+  <div class="grid" id="grid"></div>
+  <button class="btn" id="b-reveal" disabled>Näita, kes see oli</button>
+  <button class="btn ghost" id="b-skip">Näita ilma pakkumiseta</button>
+  <div class="center"><button class="link" id="b-back">Küsin veel</button></div>
+</section>
+
+<section id="s-reveal" class="screen center">
+  <div class="ava reveal-ava" id="r-ava"></div>
+  <h2 id="r-name"></h2>
+  <div id="r-verdict"></div>
+  <table id="r-table"></table>
+  <button class="btn" id="b-again">Uus mäng</button>
+</section>
+
+<section id="s-admin" class="screen">
+  <div class="topbar"><h2>Mängu haldus</h2><button class="link" id="b-aback">Mängu juurde</button></div>
+  <p class="muted">Muudatused jõuavad mängijateni pärast nuppu „Salvesta ja avalda“.</p>
+
+  <h3>Mängu nimi</h3>
+  <input type="text" id="a-name" maxlength="40" style="margin-top:8px">
+
+  <h3>Mängu pilt</h3>
+  <p class="muted">See pilt on avalehel mängu nime kohal. Kui pilti pole valitud, näidatakse vedrumehe joonistust.</p>
+  <div class="logo-edit">
+    <button class="pic" id="a-logo" aria-label="Vali mängu pilt"></button>
+    <div><button class="btn ghost" id="b-logo" style="margin:0;padding:10px 16px;width:auto">Vali pilt</button>
+    <button class="link" id="b-logo-rm" hidden>Taasta vaikepilt</button></div>
+  </div>
+
+  <h3>Tunnused ja Villu vihjed</h3>
+  <p class="muted">Puuduta pilti, et valida tunnusele oma pilt, näiteks sama müts, mis on tegelaste avataridel. Villu näitab seda pilti vihje juures. Kirjuta ka, mida Villu ütleb, kui tunnus on olemas ja kui seda pole.</p>
+  <div id="a-traits"></div>
+
+  <h3>Tegelased</h3>
+  <p class="muted">Puuduta pilti, et laadida üles oma pilt. Märgi, millised tunnused tegelasel on.</p>
+  <div id="a-warn"></div>
+  <div class="chars" id="a-chars"></div>
+  <input type="file" id="a-file" accept="image/*" hidden>
+
+  <h3>QR-koodid</h3>
+  <p class="muted">Prindi koodid ja kleebi kaartidele. Koodidel tegelaste nimesid ei ole. Lehe alguses on eraldi kood, millega mängijad saavad mängu avada.</p>
+  <p style="font-weight:700;margin-top:14px">Mängu aadress avamise QR-koodi jaoks</p>
+  <input type="text" id="a-url" maxlength="200" placeholder="https://laeendvedrumees.netlify.app/" style="margin-top:6px">
+  <button class="btn ghost" id="b-qr">Ava QR-koodide leht</button>
+
+  <div id="dl-sec" hidden>
+    <h3>Avalik versioon</h3>
+    <p class="muted">Laadi alla mängu fail koos praeguste tegelaste ja piltidega. Pane see tasuta veebimajutusse, näiteks Netlify Drop, ja jaga sealset linki kõigile. Pärast muudatusi laadi fail uuesti alla ja asenda see.</p>
+    <button class="btn ghost" id="b-dl">Laadi alla index.html</button>
+    <p class="err" id="dl-msg"></p>
+  </div>
+
+  <div class="savebar">
+    <span class="status" id="a-status">Kõik on salvestatud</span>
+    <button class="btn ghost" id="b-undo" disabled>Tühista</button>
+    <button class="btn" id="b-save" disabled>Salvesta ja avalda</button>
+  </div>
+</section>
+
+<section id="s-qr" class="screen">
+  <div class="noprint">
+    <div class="topbar"><h2>QR-koodid</h2><button class="link" id="b-qback">Tagasi</button></div>
+    <p class="muted">Esimene kood avab mängu. Ülejäänud koodid kuuluvad tegelaskaartidele ja nende all on ainult kaardi kood käsitsi sisestamiseks.</p>
+    <button class="btn" onclick="window.print()">Prindi</button>
+  </div>
+  <div class="qrs" id="qrs"></div>
+</section>
+</main>
+
+<script id="gamedata" type="application/json">__DATA__</script>
+<script>
+const SELF="__SELF__";
+const PREFIX="LEV-";
+let DATA=JSON.parse(document.getElementById("gamedata").textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ava=ch=>ch.img?`<img src="${ch.img}" alt="">`:esc(ch.e||(ch.nimi||"?").slice(0,1));
+const timg=tr=>tr.img?`<img src="${tr.img}" alt="">`:esc(tr.e||"•");
+const tav=(tr,x)=>`<span class="tav${x?" x":""}">${timg(tr)}</span>`;
+function renderLogo(src){
+  const d=src||DATA;
+  $("logo-wrap").innerHTML=d.logo?`<img class="logo-img" src="${d.logo}" alt="${esc(d.nimi)}">`:`<svg class="logo" role="img" aria-label="${esc(d.nimi)}, vedrumees mütsi ja salliga"><use href="#vedrumees"/></svg>`;
+}
+let current=null,asked=new Set(),guess=null,stream=null,scanning=false,canEdit=false;
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
+  $("main").classList.toggle("wide",id==="s-admin"||id==="s-qr");
+  window.scrollTo(0,0);
+}
+function applyName(){ $("gname").textContent=DATA.nimi; document.title=DATA.nimi; renderLogo(); }
+function findChar(raw){
+  const c=String(raw||"").trim().toUpperCase().replace(PREFIX,"");
+  return DATA.chars.find(x=>x.kood===c)||null;
+}
+
+/* ---------- game ---------- */
+let order=[];
+const yesText=tr=>(tr.jah||"").trim()||`${tr.n} on olemas`;
+const noText=tr=>(tr.ei||"").trim()||`${tr.n} puudub`;
+const hintText=(i)=>current.t[i]==="1"?yesText(DATA.traits[i]):noText(DATA.traits[i]);
+function start(ch){
+  current=ch; asked=new Set(); guess=null; lastHint=[];
+  order=DATA.traits.map((_,i)=>i);
+  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
+  $("bubble-who").textContent="Villu ütleb"; $("bubble-t").textContent="Tere! Mina olen Vihje Villu. Vajuta minu peale ja ma ütlen sulle ühe asja pahalase kohta."; $("bubble-img").innerHTML="";
+  renderPlay(); show("s-play");
+}
+let lastHint=[];
+function giveHint(){
+  if(asked.size>=order.length) return;
+  const i=order[asked.size]; asked.add(i); lastHint.push(i);
+  const b=$("bubble"); b.classList.remove("new"); void b.offsetWidth; b.classList.add("new");
+  $("bubble-t").textContent=hintText(i)+".";
+  $("bubble-who").textContent=`Vihje ${asked.size} / ${DATA.traits.length}`;
+  $("bubble-img").className="tav"+(current.t[i]==="1"?"":" x"); $("bubble-img").innerHTML=timg(DATA.traits[i]);
+  const hb=$("b-hint"); hb.classList.remove("wiggle"); void hb.offsetWidth; hb.classList.add("wiggle");
+  renderPlay();
+}
+function renderPlay(){
+  const n=DATA.traits.length;
+  $("count").textContent=`${asked.size} / ${n} vihjet`;
+  $("dots").innerHTML=DATA.traits.map((_,k)=>`<span class="${k<asked.size?"on":""}"></span>`).join("");
+  const done=asked.size>=n;
+  $("b-hint").disabled=done;
+  $("hint-sub").textContent=done?"Villu on kõik vihjed andnud":asked.size?"Vajuta, et saada järgmine vihje":"Vajuta ja saad ühe vihje";
+  if(done&&asked.size) $("bubble-t").textContent=hintText(lastHint[lastHint.length-1])+". Rohkem vihjeid mul pole — nüüd on sinu kord arvata!";
+}
+function renderGrid(){
+  const g=$("grid"); g.innerHTML="";
+  DATA.chars.forEach(ch=>{
+    const b=document.createElement("button");
+    b.className="pick"+(guess===ch?" sel":"");
+    b.innerHTML=`<span class="ava">${ava(ch)}</span>${esc(ch.nimi)}`;
+    b.onclick=()=>{ guess=ch; renderGrid(); $("b-reveal").disabled=false; };
+    g.appendChild(b);
+  });
+}
+function reveal(){
+  $("r-ava").innerHTML=ava(current);
+  $("r-name").textContent=current.nimi;
+  const v=$("r-verdict");
+  if(guess){
+    const ok=guess===current;
+    v.innerHTML=`<span class="verdict ${ok?"ok":"bad"}">${ok?`Tabasid pahalase ${asked.size} vihjega!`:`Sinu pakkumine oli ${esc(guess.nimi)}. Pahalane pääses seekord.`}</span>`;
+  } else v.innerHTML=`<p class="muted">Villu andis ${asked.size} vihjet.</p>`;
+  $("r-table").innerHTML=DATA.traits.map((tr,i)=>
+    `<tr><td>${tav(tr)}${esc(tr.n)} ${asked.has(i)?'<span class="asked">· vihjena antud</span>':""}</td><td>${current.t[i]==="1"?"Jah":"Ei"}</td></tr>`).join("");
+  show("s-reveal");
+}
+
+/* ---------- scanner ---------- */
+async function startScan(){
+  $("scanerr").textContent=""; show("s-scan");
+  try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}); }
+  catch(e){ $("scanerr").textContent="Kaamerat ei saanud avada. Luba brauseris kaamera kasutamine või sisesta kood käsitsi."; return; }
+  const v=$("vid"); v.srcObject=stream; await v.play(); scanning=true;
+  const det=("BarcodeDetector" in window)?new BarcodeDetector({formats:["qr_code"]}):null;
+  const cv=document.createElement("canvas"),ctx=cv.getContext("2d",{willReadFrequently:true});
+  const tick=async()=>{
+    if(!scanning)return;
+    let text=null;
+    try{
+      if(det){ const r=await det.detect(v); if(r.length) text=r[0].rawValue; }
+      else if(window.jsQR&&v.videoWidth){
+        cv.width=v.videoWidth; cv.height=v.videoHeight; ctx.drawImage(v,0,0);
+        const r=jsQR(ctx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);
+        if(r) text=r.data;
+      }
+    }catch(e){}
+    if(text){
+      const ch=findChar(text);
+      if(ch){ stopScan(); if(navigator.vibrate)navigator.vibrate(60); start(ch); return; }
+      $("scanerr").textContent="See QR-kood ei kuulu selle mängu juurde.";
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+function stopScan(){ scanning=false; if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } }
+
+/* ---------- QR sheet ---------- */
+function renderQRs(){
+  const box=$("qrs"); box.innerHTML="";
+  const src=draft||DATA, url=(src.url||"").trim()||"https://laeendvedrumees.netlify.app/";
+  const o=document.createElement("div"); o.className="qr open";
+  o.innerHTML=`<div class="box"></div><div><div class="t">Ava mäng ${esc(src.nimi)}</div><div class="u">${esc(url)}</div></div>`;
+  box.appendChild(o);
+  if(window.QRCode) new QRCode(o.querySelector(".box"),{text:url,width:300,height:300,correctLevel:QRCode.CorrectLevel.M});
+  src.chars.forEach(ch=>{
+    const d=document.createElement("div"); d.className="qr";
+    d.innerHTML=`<div class="box"></div><div class="gname">${esc(src.nimi)}</div><div class="lbl">Kood ${esc(ch.kood)}</div>`;
+    box.appendChild(d);
+    if(window.QRCode) new QRCode(d.querySelector(".box"),{text:PREFIX+ch.kood,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});
+    else d.querySelector(".box").textContent=PREFIX+ch.kood;
+  });
+}
+
+/* ---------- admin ---------- */
+let draft=null,dirty=false,imgTarget=null,readOnly=false;
+function openAdmin(){
+  if(!canEdit){ return; }
+  if(!draft) draft=JSON.parse(JSON.stringify(DATA));
+  renderAdmin(); show("s-admin");
+}
+function markDirty(){ dirty=true; updateBar(); renderWarn(); }
+function updateBar(){
+  const s=$("a-status");
+  if(readOnly){ s.textContent="Sul on ainult vaatamisõigus."; s.className="status dirty"; $("b-save").disabled=true; $("b-undo").disabled=true; return; }
+  s.textContent=dirty?"Salvestamata muudatused":"Kõik on salvestatud";
+  s.className="status"+(dirty?" dirty":"");
+  $("b-save").disabled=!dirty; $("b-undo").disabled=!dirty;
+}
+function renderAdmin(){
+  $("a-name").value=draft.nimi; $("a-url").value=draft.url||"";
+  $("a-logo").innerHTML=draft.logo?`<img src="${draft.logo}" alt="">`:`<svg viewBox="0 0 120 175"><use href="#vedrumees"/></svg>`;
+  $("b-logo-rm").hidden=!draft.logo;
+  const tb=$("a-traits"); tb.innerHTML="";
+  draft.traits.forEach((tr,i)=>{
+    const r=document.createElement("div"); r.className="tr-row";
+    r.innerHTML=`<span class="num">${i+1}.</span><button class="pic" aria-label="Vali tunnuse ${i+1} pilt">${timg(tr)}</button><input type="text" maxlength="24" aria-label="Tunnuse ${i+1} nimi">
+      <div class="ph"><input type="text" maxlength="60" aria-label="Vihje, kui on olemas"><input type="text" maxlength="60" aria-label="Vihje, kui puudub"></div>
+      ${tr.img?'<button class="rmp">Eemalda tunnuse pilt</button>':""}`;
+    const [n,y,no]=r.querySelectorAll("input"); n.value=tr.n; y.value=tr.jah||""; no.value=tr.ei||"";
+    r.querySelector(".pic").onclick=()=>pickImage({kind:"trait",i});
+    const rmp=r.querySelector(".rmp"); if(rmp) rmp.onclick=()=>{ tr.img=""; markDirty(); renderAdmin(); };
+    const ph=()=>{ y.placeholder=`Kui on: ${(tr.n||"Tunnus")} on olemas`; no.placeholder=`Kui pole: ${(tr.n||"Tunnus")} puudub`; };
+    ph();
+    n.oninput=()=>{ tr.n=n.value; ph(); markDirty(); renderChars(); };
+    y.oninput=()=>{ tr.jah=y.value; markDirty(); };
+    no.oninput=()=>{ tr.ei=no.value; markDirty(); };
+    tb.appendChild(r);
+  });
+  renderChars(); renderWarn(); updateBar();
+}
+function renderChars(){
+  const box=$("a-chars"); box.innerHTML="";
+  const dups=dupSet();
+  draft.chars.forEach((ch,ci)=>{
+    const c=document.createElement("div"); c.className="card"+(dups.has(ci)?" dup":"");
+    c.innerHTML=`<div class="card-head">
+        <button class="ava" aria-label="Vaheta avatari: ${esc(ch.nimi)}">${ava(ch)}</button>
+        <div class="f"><input type="text" maxlength="24" aria-label="Nimi"><span class="muted" style="font-size:.85rem">Puuduta avatari, et valida uus pilt</span></div>
+      </div>
+      <div class="chips"></div>
+      <div class="meta"><span>Kood ${esc(ch.kood)}</span>${ch.img?'<button class="rm">Taasta vaikeavatar</button>':""}</div>`;
+    const n=c.querySelector(".f input"); n.value=ch.nimi;
+    n.oninput=()=>{ ch.nimi=n.value; markDirty(); };
+    c.querySelector(".ava").onclick=()=>pickImage({kind:"char",i:ci});
+    const rm=c.querySelector(".rm"); if(rm) rm.onclick=()=>{ ch.img=""; markDirty(); renderChars(); };
+    const chips=c.querySelector(".chips");
+    draft.traits.forEach((tr,ti)=>{
+      const b=document.createElement("button");
+      const on=()=>ch.t[ti]==="1";
+      const paint=()=>{ b.className="chip"+(on()?" on":""); b.setAttribute("aria-pressed",on()); };
+      b.innerHTML=`${tav(tr)}${esc(tr.n||"Tunnus "+(ti+1))}`;
+      paint();
+      b.onclick=()=>{ const a=ch.t.split(""); a[ti]=on()?"0":"1"; ch.t=a.join(""); paint(); markDirty(); refreshDupBorders(); };
+      chips.appendChild(b);
+    });
+    box.appendChild(c);
+  });
+}
+function dupSet(){
+  const m={},s=new Set();
+  draft.chars.forEach((ch,i)=>{ (m[ch.t]=m[ch.t]||[]).push(i); });
+  Object.values(m).forEach(a=>{ if(a.length>1) a.forEach(i=>s.add(i)); });
+  return s;
+}
+function refreshDupBorders(){
+  const d=dupSet();
+  document.querySelectorAll("#a-chars .card").forEach((c,i)=>c.classList.toggle("dup",d.has(i)));
+}
+function renderWarn(){
+  const m={}; draft.chars.forEach(ch=>{ (m[ch.t]=m[ch.t]||[]).push(ch.nimi||"?"); });
+  const groups=Object.values(m).filter(a=>a.length>1);
+  $("a-warn").innerHTML=groups.length?`<div class="warn">Neil tegelastel on täpselt samad tunnused, nii et neid ei saa eristada: ${groups.map(g=>g.map(esc).join(" ja ")).join("; ")}. Muuda vähemalt ühte tunnust.</div>`:"";
+}
+function pickImage(t){ imgTarget=t; $("a-file").value=""; $("a-file").click(); }
+function readImage(file,max=360){
+  return new Promise((res,rej)=>{
+    const fr=new FileReader();
+    fr.onerror=()=>rej(new Error("read"));
+    fr.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const s=Math.min(1,max/Math.max(img.width,img.height));
+        const w=Math.round(img.width*s),h=Math.round(img.height*s);
+        const c=document.createElement("canvas"); c.width=w; c.height=h;
+        const x=c.getContext("2d");
+        const keepAlpha=/png|gif|webp|svg/i.test(file.type);
+        if(!keepAlpha){ x.fillStyle="#fff"; x.fillRect(0,0,w,h); }
+        x.drawImage(img,0,0,w,h);
+        res(keepAlpha?c.toDataURL("image/png"):c.toDataURL("image/jpeg",0.82));
+      };
+      img.onerror=()=>rej(new Error("img"));
+      img.src=fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+$("a-file").onchange=async e=>{
+  const f=e.target.files[0]; if(!f||!imgTarget)return;
+  try{
+    const t=imgTarget;
+    if(t.kind==="char"){ draft.chars[t.i].img=await readImage(f); markDirty(); renderChars(); }
+    else if(t.kind==="trait"){ draft.traits[t.i].img=await readImage(f,240); markDirty(); renderAdmin(); }
+    else if(t.kind==="logo"){ draft.logo=await readImage(f,480); markDirty(); renderAdmin(); }
+  }
+  catch(err){ alert("Seda faili ei saanud pildina avada. Proovi JPG- või PNG-faili."); }
+};
+$("a-name").oninput=e=>{ draft.nimi=e.target.value; markDirty(); };
+$("a-logo").onclick=()=>pickImage({kind:"logo"});
+$("b-logo").onclick=()=>pickImage({kind:"logo"});
+$("b-logo-rm").onclick=()=>{ draft.logo=""; markDirty(); renderAdmin(); };
+$("a-url").oninput=e=>{ draft.url=e.target.value.trim(); markDirty(); };
+
+function b64dec(s){ const b=atob(s); const u=new Uint8Array(b.length); for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i); return new TextDecoder().decode(u); }
+function buildHtml(data){
+  const tpl=b64dec(SELF);
+  const json=JSON.stringify(data).replace(/</g,"\\u003c");
+  return tpl.replace("__DA"+"TA__",()=>json).replace("__SE"+"LF__",()=>SELF);
+}
+async function save(){
+  draft.nimi=(draft.nimi||"").trim()||"Vihje-Villu";
+  draft.traits.forEach((t,i)=>{ t.n=(t.n||"").trim()||("Tunnus "+(i+1)); });
+  draft.chars.forEach((c,i)=>{ c.nimi=(c.nimi||"").trim()||("Tegelane "+(i+1)); });
+  const s=$("a-status"); s.textContent="Avaldan…"; $("b-save").disabled=true;
+  try{
+    const art=await window.claude.use("artifact");
+    if(!art) throw {code:"not_granted"};
+    try{ sessionStorage.setItem("lev-after-save","1"); }catch(e){}
+    await art.publish(buildHtml(draft));
+    s.textContent="Avaldatud. Leht laeb uuesti…";
+  }catch(err){
+    try{ sessionStorage.removeItem("lev-after-save"); }catch(e){}
+    const code=err&&err.code;
+    if(code==="conflict"){ s.textContent="Keegi teine avaldas vahepeal. Leht laeb uuesti."; return; }
+    if(code==="not_writer"||code==="not_granted"||code==="consent_required"||code==="capability_disabled"){ readOnly=true; updateBar(); return; }
+    if(code==="too_large"){ s.textContent="Pildid on kokku liiga suured. Kasuta väiksemaid pilte."; s.className="status dirty"; $("b-save").disabled=false; return; }
+    s.textContent="Avaldamine ebaõnnestus. Proovi uuesti."; s.className="status dirty"; $("b-save").disabled=false;
+  }
+}
+
+/* ---------- wiring ---------- */
+$("b-scan").onclick=startScan;
+$("b-cancel").onclick=()=>{ stopScan(); show("s-start"); };
+$("b-code").onclick=()=>{
+  const ch=findChar($("code").value);
+  if(ch){ $("err").textContent=""; $("code").value=""; start(ch); }
+  else $("err").textContent="Sellist koodi pole. Kontrolli kaardil olevat koodi.";
+};
+$("code").addEventListener("keydown",e=>{ if(e.key==="Enter")$("b-code").click(); });
+$("b-hint").onclick=giveHint;
+$("b-guess").onclick=()=>{ renderGrid(); $("b-reveal").disabled=!guess; show("s-guess"); };
+$("b-back").onclick=()=>show("s-play");
+$("b-reveal").onclick=reveal;
+$("b-skip").onclick=()=>{ guess=null; reveal(); };
+$("b-quit").onclick=()=>show("s-start");
+$("b-again").onclick=()=>{ current=null; show("s-start"); };
+$("b-admin").onclick=openAdmin;
+$("b-aback").onclick=()=>{ if(dirty&&!confirm("Sul on salvestamata muudatusi. Kas lahkud ikkagi?"))return; draft=null; dirty=false; show("s-start"); };
+$("b-undo").onclick=()=>{ if(!confirm("Kas tühistad kõik salvestamata muudatused?"))return; draft=JSON.parse(JSON.stringify(DATA)); dirty=false; renderAdmin(); };
+$("b-save").onclick=save;
+let downloads=null;
+$("b-dl").onclick=async()=>{
+  const m=$("dl-msg"); m.textContent="";
+  if(!downloads)return;
+  if(dirty) m.textContent="Fail sisaldab ka salvestamata muudatusi.";
+  try{ await downloads.save({filename:"index.html",data:new Blob([buildHtml(draft)],{type:"text/html"})}); }
+  catch(e){ if(e&&e.code&&e.code!=="declined"&&e.code!=="cancelled") m.textContent="Allalaadimine ei õnnestunud. Proovi uuesti."; }
+};
+$("b-qr").onclick=()=>{ renderQRs(); show("s-qr"); };
+$("b-qback").onclick=()=>show(canEdit?"s-admin":"s-start");
+
+applyName();
+
+(async()=>{
+  if(!window.claude||!window.claude.use) return;
+  try{
+    const u=await window.claude.use("user");
+    canEdit=u?await u.canEdit():false;
+  }catch(e){ canEdit=false; }
+  if(canEdit){
+    $("adminlink").hidden=false;
+    try{ downloads=await window.claude.use("downloads"); if(downloads) $("dl-sec").hidden=false; }catch(e){}
+    let back=false; try{ back=sessionStorage.getItem("lev-after-save")==="1"; sessionStorage.removeItem("lev-after-save"); }catch(e){}
+    if(back||location.hash==="#admin") openAdmin();
+  }
+})();
+</script>
+</body>
+</html>

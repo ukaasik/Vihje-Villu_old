@@ -1,0 +1,205 @@
+{
+  "nimi": "Vihje-Villu",
+  "traits": [
+    {
+      "n": "Kõrvaklapid",
+      "e": "🎧",
+      "jah": "Kõrvaklapid on olemas",
+      "ei": "Kõrvaklappe pole",
+      "img": "assets/tunnused/korvaklapid.png"
+    },
+    {
+      "n": "Prillid",
+      "e": "👓",
+      "jah": "Prillid on olemas",
+      "ei": "Prille pole",
+      "img": "assets/tunnused/prillid.png"
+    },
+    {
+      "n": "Vihmavari",
+      "e": "☂️",
+      "jah": "Vihmavari on olemas",
+      "ei": "Vihmavarju pole",
+      "img": "assets/tunnused/vihmavari.png"
+    },
+    {
+      "n": "Patarei",
+      "e": "🔋",
+      "jah": "Patarei on olemas",
+      "ei": "Patareid pole",
+      "img": "assets/tunnused/patarei.png"
+    },
+    {
+      "n": "Müts",
+      "e": "🎩",
+      "jah": "Müts on olemas",
+      "ei": "Mütsi pole",
+      "img": "assets/tunnused/muts.png"
+    },
+    {
+      "n": "Lips",
+      "e": "👔",
+      "jah": "Lips on olemas",
+      "ei": "Lipsu pole",
+      "img": "assets/tunnused/lips.png"
+    },
+    {
+      "n": "Kalkulaator",
+      "e": "🧮",
+      "jah": "Kalkulaator on olemas",
+      "ei": "Kalkulaatorit pole",
+      "img": "assets/tunnused/kalkulaator.png"
+    },
+    {
+      "n": "Käekell",
+      "e": "⌚",
+      "jah": "Käekell on olemas",
+      "ei": "Käekella pole",
+      "img": "assets/tunnused/kaekell.png"
+    },
+    {
+      "n": "Kott",
+      "e": "👜",
+      "jah": "Kott on olemas",
+      "ei": "Kotti pole",
+      "img": "assets/tunnused/kott.png"
+    },
+    {
+      "n": "Tossud",
+      "e": "👟",
+      "jah": "Tossud on olemas",
+      "ei": "Tossusid pole",
+      "img": "assets/tunnused/tossud.png"
+    },
+    {
+      "n": "Kindad",
+      "e": "🧤",
+      "jah": "Kindad on olemas",
+      "ei": "Kindaid pole",
+      "img": "assets/tunnused/kindad.png"
+    },
+    {
+      "n": "Magnet",
+      "e": "🧲",
+      "jah": "Magnet on olemas",
+      "ei": "Magnetit pole",
+      "img": "assets/tunnused/magnet.png"
+    }
+  ],
+  "chars": [
+    {
+      "kood": "K7Q2",
+      "nimi": "Alexander Graham Bell",
+      "e": "🦊",
+      "t": "111000000000",
+      "img": "assets/tegelased/K7Q2-alexander-graham-bell.jpg"
+    },
+    {
+      "kood": "M3XA",
+      "nimi": "Georg Ohm",
+      "e": "🐻",
+      "t": "000111000000",
+      "img": "assets/tegelased/M3XA-georg-ohm.jpg"
+    },
+    {
+      "kood": "P9DL",
+      "nimi": "René Descartes",
+      "e": "🐰",
+      "t": "000000111000",
+      "img": "assets/tegelased/P9DL-rene-descartes.jpg"
+    },
+    {
+      "kood": "T4WN",
+      "nimi": "Nikola Tesla",
+      "e": "🐺",
+      "t": "001001000010",
+      "img": "assets/tegelased/T4WN-nikola-tesla.jpg"
+    },
+    {
+      "kood": "Z8HC",
+      "nimi": "Ada Lovelace",
+      "e": "🐈",
+      "t": "100100100000",
+      "img": "assets/tegelased/Z8HC-ada-lovelace.jpg"
+    },
+    {
+      "kood": "B2RV",
+      "nimi": "Pythagoras",
+      "e": "🦔",
+      "t": "010010000100",
+      "img": "assets/tegelased/B2RV-pythagoras.jpg"
+    },
+    {
+      "kood": "F6JS",
+      "nimi": "Marie Curie",
+      "e": "🐿️",
+      "t": "000000000111",
+      "img": "assets/tegelased/F6JS-marie-curie.jpg"
+    },
+    {
+      "kood": "W5GE",
+      "nimi": "Heinrich Hertz",
+      "e": "🦌",
+      "t": "000000011001",
+      "img": "assets/tegelased/W5GE-heinrich-hertz.jpg"
+    },
+    {
+      "kood": "H1UY",
+      "nimi": "Johannes Kepler",
+      "e": "🦝",
+      "t": "100010001000",
+      "img": "assets/tegelased/H1UY-johannes-kepler.jpg"
+    },
+    {
+      "kood": "N7CK",
+      "nimi": "Robert Hooke",
+      "e": "🦡",
+      "t": "010001000010",
+      "img": "assets/tegelased/N7CK-robert-hooke.jpg"
+    },
+    {
+      "kood": "R3PZ",
+      "nimi": "Blaise Pascal",
+      "e": "🦫",
+      "t": "001000100100",
+      "img": "assets/tegelased/R3PZ-blaise-pascal.jpg"
+    },
+    {
+      "kood": "D9TM",
+      "nimi": "Isaac Newton",
+      "e": "🦦",
+      "t": "000100010001",
+      "img": "assets/tegelased/D9TM-isaac-newton.jpg"
+    },
+    {
+      "kood": "X2LF",
+      "nimi": "Albert Einstein",
+      "e": "🐭",
+      "t": "100001000001",
+      "img": "assets/tegelased/X2LF-albert-einstein.jpg"
+    },
+    {
+      "kood": "G8VB",
+      "nimi": "Archimedes",
+      "e": "🦉",
+      "t": "010100001000",
+      "img": "assets/tegelased/G8VB-archimedes.jpg"
+    },
+    {
+      "kood": "Y4SA",
+      "nimi": "Anders Celsius",
+      "e": "🐦",
+      "t": "001000010010",
+      "img": "assets/tegelased/Y4SA-anders-celsius.jpg"
+    },
+    {
+      "kood": "C6ND",
+      "nimi": "Galileo Galilei",
+      "e": "🐗",
+      "t": "000010100100",
+      "img": "assets/tegelased/C6ND-galileo-galilei.jpg"
+    }
+  ],
+  "url": "https://laeendvedrumees.netlify.app/",
+  "logo": "assets/logo.png"
+}
