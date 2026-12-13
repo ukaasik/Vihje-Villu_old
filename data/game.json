@@ -9,10 +9,10 @@
       "img": "assets/tunnused/korvaklapid.png"
     },
     {
-      "n": "Prillid",
+      "n": "Päikeseprillid",
       "e": "👓",
-      "jah": "Prillid on olemas",
-      "ei": "Prille pole",
+      "jah": "Päikeseprillid on olemas",
+      "ei": "Päikeseprille pole",
       "img": "assets/tunnused/prillid.png"
     },
     {
@@ -30,7 +30,7 @@
       "img": "assets/tunnused/patarei.png"
     },
     {
-      "n": "Müts",
+      "n": "Akadeemiline müts",
       "e": "🎩",
       "jah": "Müts on olemas",
       "ei": "Mütsi pole",
@@ -200,6 +200,6 @@
       "img": "assets/tegelased/C6ND-galileo-galilei.jpg"
     }
   ],
-  "url": "https://laeendvedrumees.netlify.app/",
+  "url": "https://ukaasik.github.io/Vihje-Villu/",
   "logo": "assets/logo.png"
 }
